@@ -1,0 +1,33 @@
+<div style="padding: 20px; font-family: sans-serif;">
+  <h2>Registro de Autores</h2>
+  
+  <div style="margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px;">
+    <input [(ngModel)]="nuevoAutor.nombre" placeholder="Nombre del Autor" style="padding: 8px; margin-right: 5px;">
+    <input [(ngModel)]="nuevoAutor.nacionalidad" placeholder="Nacionalidad" style="padding: 8px; margin-right: 5px;">
+    <button (click)="registrar()" style="padding: 8px; background: #28a745; color: white; border: none; cursor: pointer;">Registrar</button>
+  </div>
+
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr style="background: #333; color: white;">
+      <th style="padding: 10px;">Nombre</th>
+      <th style="padding: 10px;">Nacionalidad</th>
+      <th style="padding: 10px;">Acciones</th>
+    </tr>
+    
+    <tr *ngFor="let a of autores">
+      <td style="border: 1px solid #ddd; padding: 8px;">
+        <input *ngIf="autorEditando?.id === a.id" [(ngModel)]="autorEditando.nombre">
+        <span *ngIf="autorEditando?.id !== a.id">{{ a.nombre }}</span>
+      </td>
+      <td style="border: 1px solid #ddd; padding: 8px;">
+        <input *ngIf="autorEditando?.id === a.id" [(ngModel)]="autorEditando.nacionalidad">
+        <span *ngIf="autorEditando?.id !== a.id">{{ a.nacionalidad }}</span>
+      </td>
+      <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
+        <button *ngIf="autorEditando?.id !== a.id" (click)="prepararEdicion(a)" style="margin-right: 5px;">Editar</button>
+        <button *ngIf="autorEditando?.id === a.id" (click)="guardarEdicion()" style="background: blue; color: white; margin-right: 5px;">Guardar</button>
+        <button (click)="eliminar(a.id)" style="background: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer;">Eliminar</button>
+      </td>
+    </tr>
+  </table>
+</div>

@@ -1,0 +1,44 @@
+<div class="card p-4">
+  <h2>Registro de Préstamos</h2>
+  
+  <div class="row g-2 mb-4 align-items-center">
+    <div class="col-md-3">
+      <select [(ngModel)]="nuevoPrestamo.libro_id" class="form-select">
+        <option value="" disabled selected>Selecciona un libro</option>
+        <option *ngFor="let libro of libros" [value]="libro.id">{{ libro.titulo }}</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <input [(ngModel)]="nuevoPrestamo.usuario_nombre" class="form-control" placeholder="Nombre del usuario">
+    </div>
+    <div class="col-md-3">
+      <input type="date" [(ngModel)]="nuevoPrestamo.fecha_limite" class="form-control">
+    </div>
+    <div class="col-md-2">
+      <button (click)="registrar()" class="btn btn-success w-100">Registrar</button>
+    </div>
+  </div>
+
+  <table class="table table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>Libro ID</th>
+        <th>Usuario</th>
+        <th>Fecha Préstamo</th>
+        <th>Fecha Límite</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of prestamos">
+        <td>{{ p.libro_id }}</td>
+        <td>{{ p.usuario_nombre }}</td>
+        <td>{{ p.fecha_prestamo | date:'dd/MM/yyyy' }}</td>
+        <td>{{ p.fecha_limite | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <button (click)="eliminar(p.id)" class="btn btn-danger btn-sm">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,51 @@
+/* 1. Fondo Global y Estructura */
+#wrapper {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+              url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2000') center/cover no-repeat;
+  transition: all 0.3s ease;
+}
+
+/* 2. Sidebar con efecto cristal (blur) */
+#sidebar-wrapper {
+  width: 250px;
+  background-color: rgba(33, 37, 41, 0.9) !important;
+  backdrop-filter: blur(5px);
+  transition: width 0.3s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* 3. Panel de contenido "Flotante" */
+#page-content-wrapper {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.9);
+  margin: 20px;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+/* 4. Estado cuando el menú está colapsado (toggled) */
+#wrapper.toggled #sidebar-wrapper {
+  width: 60px !important;
+}
+
+/* Clase para ocultar elementos al colapsar */
+.oculto {
+  display: none !important;
+}
+
+/* Ajuste de los textos para que no se vean mal al colapsar */
+.nav-text {
+  white-space: nowrap;
+}
+#page-content-wrapper {
+  max-width: 1200px; /* Esto evita que la tabla se estire hasta el infinito */
+  margin: 20px auto; /* Esto lo centra */
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 30px;
+}

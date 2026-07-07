@@ -1,0 +1,33 @@
+<div class="d-flex" id="wrapper" [class.toggled]="menuOculto">
+  
+  <!-- Sidebar -->
+  <div class="bg-dark text-white" id="sidebar-wrapper">
+    <!-- Botón de Menú (Icono) -->
+    <div class="p-3">
+      <button class="btn btn-dark w-100 text-start" (click)="menuOculto = !menuOculto">
+        ☰
+      </button>
+    </div>
+
+    <!-- Contenido del menú -->
+    <div class="menu-content" [class.oculto]="menuOculto">
+      <div class="sidebar-heading p-3 d-flex align-items-center">
+        <span class="me-2">📚</span> <h5>Biblioteca</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <button class="list-group-item list-group-item-action bg-dark text-white border-0" (click)="vista = 'libros'">Libros</button>
+        <button class="list-group-item list-group-item-action bg-dark text-white border-0" (click)="vista = 'autores'">Autores</button>
+        <button class="list-group-item list-group-item-action bg-dark text-white border-0" (click)="vista = 'prestamos'">Préstamos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div class="flex-grow-1 p-4" style="background-color: #f8f9fa;">
+    <div [ngSwitch]="vista">
+      <app-libros *ngSwitchCase="'libros'"></app-libros>
+      <app-autores *ngSwitchCase="'autores'"></app-autores>
+      <app-prestamos *ngSwitchCase="'prestamos'"></app-prestamos>
+    </div>
+  </div>
+</div>
